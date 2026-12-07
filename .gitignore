@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Large model weights, ONNX, TensorRT engines & datasets (stored in Google Drive)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.onnx.data
+*.engine
+*.plan
+*.trt
+*.tar
+*.tar.zst
+*.zip
+data/
+datasets/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

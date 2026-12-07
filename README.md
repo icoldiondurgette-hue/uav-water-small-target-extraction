@@ -1,0 +1,71 @@
+# UAV Water-Surface Small/Medium Target Fast Extraction
+
+> **私有专利技术原型与实验管理仓库**（拟定发明专利：《一种利用无人设备快速提取水面中小型目标的方法与装置》）  
+> ⚠️ **保密提示**：本仓库为未公开专利技术方案与实验验证代码，请始终保持为 **Private** 仓库直至专利正式递交。
+
+---
+
+## 1. 当前定型纯视觉原型默认配置
+
+经过 5 轮递进控制变量消融与 TensorRT 端到端实测，纯视觉原型默认方案锁定如下：
+
+- **主干网络**：`v0_base`（`SegFormer-B0` 全局背景辅分支 + `UNet` 1/4 高分辨前景主分支 + `FarSeg++` 柔和调制，4 层 P2 解耦检测头，总参数 `4.90M`）
+- **分辨率与切块**：`1024×768`（P2 特征图 `192×256`），网格 `tile_size = 32`（共 `6×8 = 48` 块），`halo = 4`（块尺寸 `40×40`），GPU 向量化 `pad + unfold` 取块 + TensorRT 动态批维 `K ∈ [1, 48]` 推理
+- **默认运行策略（`0.60 + A`）**：`act_thr = 0.60` + 保留 **S4 时序核验**，**位置反馈与周期全图巡检默认关闭**
+  - SeaDronesSee 354 连续帧实测（L4, TensorRT 11.5 TF32, GPU 预载图像）：小目标召回 **`93.03%`**（与 `Dense + S4` 完全持平），仅激活 **`19.69%`** 块（P2 估算计算量削减 `69.23%`），整帧 P95 由 **`22.24 ms`** 降至 **`20.78 ms`**（`-1.46 ms / 6.6%`）
+- **可选防漏机制（写入专利实施例）**：
+  - **跨帧位置反馈（`PosFB`）**：高强度稀疏剪枝（`act_thr = 0.90/0.92`）下单独找回 `88.2%–92.0%` 小目标漏检（额外块 `+9.7%–+10.75%`）；
+  - **低频周期全图巡检（推荐 `N = 30`）**：经 318 条轨迹核对确证用于首帧/未入轨新目标冷启动兜底，`N = 30` 避开 `N = 10/20` 将 `K_p95` 顶满 `48` 的拐点（部署时需连同 **P99** 一并监控）。
+
+---
+
+## 2. 仓库目录结构
+
+```text
+.
+├── docs/
+│   ├── patent_framework.md          # 专利技术方案总骨架（v2.0 实验定型更新版）
+│   └── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
+├── src/
+│   ├── module1_ablation/            # 实验一：模块一三组主干消融（v0_base / FreqFusion / LRFormer-T）
+│   │   ├── models_m1.py
+│   │   ├── datasets_m1.py
+│   │   ├── metrics_m1.py
+│   │   ├── train_eval_m1.py
+│   │   ├── summarize_m1_results.py
+│   │   └── requirements.txt
+│   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测
+│       ├── p2_block_detector.py
+│       ├── s4_observability_verifier.py
+│       ├── train_eval_exp1_closedloop.py
+│       ├── finetune_and_eval.py
+│       ├── stress_profile.py
+│       ├── run_exp1_2x2_ablation.py
+│       ├── run_exp1_audit_and_export.py
+│       └── bench_trt_e2e_p95.py     # 可直接上 Jetson Orin 跑的 TensorRT 整帧逐帧 P95 脚本
+└── results/
+    ├── module1/                     # 实验一 LaRS + WaterScenes 消融汇总表 (.md / .csv)
+    └── exp1_closedloop/             # 实验二~五全套实测 JSON / CSV / Markdown 报告
+```
+
+> **模型权重与部署 ONNX 存放位置（Google Drive，不入 Git 仓库）**：  
+> `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/`
+> - `v0base_full_dense_1024x768.onnx`（19.75 MB，单文件内置权重）
+> - `v0base_s2_1024x768.onnx`（15.31 MB，单文件内置权重）
+> - `v0base_p2_block_dynK_40x40.onnx`（4.44 MB，单文件内置权重，动态批维 `K ∈ [1, 48]`）
+
+---
+
+## 3. 目标机载设备（如 Jetson Orin）整帧验收命令
+
+将 Google Drive `deploy_onnx/` 中的 3 个单文件 `.onnx` 连同本仓库 `src/closedloop_p2_s4/bench_trt_e2e_p95.py` 和 `s4_observability_verifier.py` 拷至目标机载设备，换用**未参与调参的独立连续视频验证集**运行：
+
+```bash
+python3 bench_trt_e2e_p95.py \
+    --onnx_dir ./deploy_onnx \
+    --data_root /path/to/independent_val_videos \
+    --engine_dir ./trt_engines_orin \
+    --out_json ./orin_trt_fp16_e2e_p95_report.json
+```
+
+> 注：脚本已自动兼容 TensorRT 8/10（开启 `BuilderFlag.FP16`）与 TensorRT 11+（`BuilderFlag.TF32`），并在同一进程内逐帧计入 `S2 → 取块 → 动态 K 跑 P2 → 合框/NMS → S4` 真实整帧耗时；正式上机验收时建议额外计入真实视频解码/H2D 拷贝开销与首次检出延迟。

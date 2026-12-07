@@ -1,0 +1,574 @@
+{
+  "gpu": "NVIDIA L4",
+  "n_val_frames": 354,
+  "n_gt_boxes": 2486,
+  "n_gt_tracks": 318,
+  "ref_dense_s4": {
+    "recall": 0.8982,
+    "small_recall": 0.9298,
+    "precision": 0.789,
+    "f1": 0.8401,
+    "active_tile_pct": 100.0,
+    "k_mean": 48.0,
+    "k_p95": 48,
+    "k_max": 48,
+    "p2_gflops_saved_pct": -0.0
+  },
+  "wakeup_sweep_rows": [
+    {
+      "act_thr": 0.9,
+      "Config": "A_Off_Off",
+      "Wakeup_N": 0,
+      "Tiles(%)": 16.1,
+      "ΔTiles_vs_A(%)": 0.0,
+      "K_mean/p95/max": "7.73/12/22",
+      "P2_Saved(%)": 74.85,
+      "Recall": 0.8862,
+      "SmallRecall": 0.92,
+      "F1": 0.8367,
+      "Recov_Total": "0/30 (0.0%)",
+      "Recov_Small": "0/17 (0.0%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "B_PosFB_Only",
+      "Wakeup_N": 0,
+      "Tiles(%)": 25.79,
+      "ΔTiles_vs_A(%)": 9.69,
+      "K_mean/p95/max": "12.38/23/30",
+      "P2_Saved(%)": 59.7,
+      "Recall": 0.8962,
+      "SmallRecall": 0.9286,
+      "F1": 0.8389,
+      "Recov_Total": "25/30 (83.3%)",
+      "Recov_Small": "15/17 (88.2%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "C_Wakeup_10",
+      "Wakeup_N": 10,
+      "Tiles(%)": 24.83,
+      "ΔTiles_vs_A(%)": 8.73,
+      "K_mean/p95/max": "11.92/48/48",
+      "P2_Saved(%)": 61.2,
+      "Recall": 0.887,
+      "SmallRecall": 0.92,
+      "F1": 0.837,
+      "Recov_Total": "2/30 (6.7%)",
+      "Recov_Small": "0/17 (0.0%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "D_Both_10",
+      "Wakeup_N": 10,
+      "Tiles(%)": 33.63,
+      "ΔTiles_vs_A(%)": 17.53,
+      "K_mean/p95/max": "16.14/48/48",
+      "P2_Saved(%)": 47.46,
+      "Recall": 0.8962,
+      "SmallRecall": 0.9286,
+      "F1": 0.8389,
+      "Recov_Total": "25/30 (83.3%)",
+      "Recov_Small": "15/17 (88.2%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "C_Wakeup_20",
+      "Wakeup_N": 20,
+      "Tiles(%)": 20.55,
+      "ΔTiles_vs_A(%)": 4.45,
+      "K_mean/p95/max": "9.86/48/48",
+      "P2_Saved(%)": 67.89,
+      "Recall": 0.8862,
+      "SmallRecall": 0.92,
+      "F1": 0.8367,
+      "Recov_Total": "0/30 (0.0%)",
+      "Recov_Small": "0/17 (0.0%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "D_Both_20",
+      "Wakeup_N": 20,
+      "Tiles(%)": 29.96,
+      "ΔTiles_vs_A(%)": 13.86,
+      "K_mean/p95/max": "14.38/48/48",
+      "P2_Saved(%)": 53.19,
+      "Recall": 0.8962,
+      "SmallRecall": 0.9286,
+      "F1": 0.8389,
+      "Recov_Total": "25/30 (83.3%)",
+      "Recov_Small": "15/17 (88.2%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "C_Wakeup_30",
+      "Wakeup_N": 30,
+      "Tiles(%)": 19.36,
+      "ΔTiles_vs_A(%)": 3.26,
+      "K_mean/p95/max": "9.29/16/48",
+      "P2_Saved(%)": 69.76,
+      "Recall": 0.8862,
+      "SmallRecall": 0.92,
+      "F1": 0.8367,
+      "Recov_Total": "0/30 (0.0%)",
+      "Recov_Small": "0/17 (0.0%)"
+    },
+    {
+      "act_thr": 0.9,
+      "Config": "D_Both_30",
+      "Wakeup_N": 30,
+      "Tiles(%)": 28.77,
+      "ΔTiles_vs_A(%)": 12.67,
+      "K_mean/p95/max": "13.81/26/48",
+      "P2_Saved(%)": 55.05,
+      "Recall": 0.8962,
+      "SmallRecall": 0.9286,
+      "F1": 0.8389,
+      "Recov_Total": "25/30 (83.3%)",
+      "Recov_Small": "15/17 (88.2%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "A_Off_Off",
+      "Wakeup_N": 0,
+      "Tiles(%)": 14.65,
+      "ΔTiles_vs_A(%)": 0.0,
+      "K_mean/p95/max": "7.03/10/21",
+      "P2_Saved(%)": 77.11,
+      "Recall": 0.8475,
+      "SmallRecall": 0.8732,
+      "F1": 0.8181,
+      "Recov_Total": "0/127 (0.0%)",
+      "Recov_Small": "0/100 (0.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "B_PosFB_Only",
+      "Wakeup_N": 0,
+      "Tiles(%)": 25.39,
+      "ΔTiles_vs_A(%)": 10.74,
+      "K_mean/p95/max": "12.19/23/29",
+      "P2_Saved(%)": 60.33,
+      "Recall": 0.8914,
+      "SmallRecall": 0.9252,
+      "F1": 0.837,
+      "Recov_Total": "110/127 (86.6%)",
+      "Recov_Small": "92/100 (92.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "C_Wakeup_10",
+      "Wakeup_N": 10,
+      "Tiles(%)": 23.53,
+      "ΔTiles_vs_A(%)": 8.88,
+      "K_mean/p95/max": "11.29/48/48",
+      "P2_Saved(%)": 63.24,
+      "Recall": 0.8528,
+      "SmallRecall": 0.8784,
+      "F1": 0.8208,
+      "Recov_Total": "13/127 (10.2%)",
+      "Recov_Small": "9/100 (9.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "D_Both_10",
+      "Wakeup_N": 10,
+      "Tiles(%)": 33.3,
+      "ΔTiles_vs_A(%)": 18.65,
+      "K_mean/p95/max": "15.98/48/48",
+      "P2_Saved(%)": 47.97,
+      "Recall": 0.8926,
+      "SmallRecall": 0.9263,
+      "F1": 0.8377,
+      "Recov_Total": "113/127 (89.0%)",
+      "Recov_Small": "94/100 (94.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "C_Wakeup_20",
+      "Wakeup_N": 20,
+      "Tiles(%)": 19.16,
+      "ΔTiles_vs_A(%)": 4.51,
+      "K_mean/p95/max": "9.19/48/48",
+      "P2_Saved(%)": 70.07,
+      "Recall": 0.8492,
+      "SmallRecall": 0.8755,
+      "F1": 0.819,
+      "Recov_Total": "4/127 (3.1%)",
+      "Recov_Small": "4/100 (4.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "D_Both_20",
+      "Wakeup_N": 20,
+      "Tiles(%)": 29.58,
+      "ΔTiles_vs_A(%)": 14.93,
+      "K_mean/p95/max": "14.2/48/48",
+      "P2_Saved(%)": 53.78,
+      "Recall": 0.8922,
+      "SmallRecall": 0.9263,
+      "F1": 0.8375,
+      "Recov_Total": "112/127 (88.2%)",
+      "Recov_Small": "94/100 (94.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "C_Wakeup_30",
+      "Wakeup_N": 30,
+      "Tiles(%)": 17.96,
+      "ΔTiles_vs_A(%)": 3.31,
+      "K_mean/p95/max": "8.62/15/48",
+      "P2_Saved(%)": 71.94,
+      "Recall": 0.8496,
+      "SmallRecall": 0.8761,
+      "F1": 0.8191,
+      "Recov_Total": "5/127 (3.9%)",
+      "Recov_Small": "5/100 (5.0%)"
+    },
+    {
+      "act_thr": 0.92,
+      "Config": "D_Both_30",
+      "Wakeup_N": 30,
+      "Tiles(%)": 28.4,
+      "ΔTiles_vs_A(%)": 13.75,
+      "K_mean/p95/max": "13.63/25/48",
+      "P2_Saved(%)": 55.62,
+      "Recall": 0.8922,
+      "SmallRecall": 0.9263,
+      "F1": 0.8375,
+      "Recov_Total": "112/127 (88.2%)",
+      "Recov_Small": "94/100 (94.0%)"
+    }
+  ],
+  "trajectory_audit_D10_vs_B": {
+    "act_thr_0.90": {
+      "d10_only_count": 0,
+      "d10_only_small_count": 0,
+      "b_only_count": 0,
+      "d10_only_cases": [],
+      "b_only_cases": []
+    },
+    "act_thr_0.92": {
+      "d10_only_count": 3,
+      "d10_only_small_count": 2,
+      "b_only_count": 0,
+      "d10_only_cases": [
+        {
+          "global_frame": 0,
+          "seq_id": "sds_0210",
+          "seq_frame": 0,
+          "stem": "13907",
+          "gt_idx_in_frame": 5,
+          "gt_track_id": 5,
+          "track_age_frames": 0,
+          "track_appearance_num": 1,
+          "area_px2": 600.8,
+          "is_small": true,
+          "box": [
+            387.7,
+            17.8,
+            406.9,
+            49.1
+          ],
+          "in_ref_dense": true,
+          "in_A": false,
+          "was_track_seen_by_B_earlier": false,
+          "is_brand_new_first_frame_of_track": true,
+          "category": "cold_start_first_appearance"
+        },
+        {
+          "global_frame": 277,
+          "seq_id": "sds_0211",
+          "seq_frame": 0,
+          "stem": "15338",
+          "gt_idx_in_frame": 3,
+          "gt_track_id": 155,
+          "track_age_frames": 0,
+          "track_appearance_num": 1,
+          "area_px2": 557.5,
+          "is_small": true,
+          "box": [
+            799.5,
+            403.9,
+            821.9,
+            428.8
+          ],
+          "in_ref_dense": true,
+          "in_A": false,
+          "was_track_seen_by_B_earlier": false,
+          "is_brand_new_first_frame_of_track": true,
+          "category": "cold_start_first_appearance"
+        },
+        {
+          "global_frame": 327,
+          "seq_id": "sds_0211",
+          "seq_frame": 50,
+          "stem": "15388",
+          "gt_idx_in_frame": 7,
+          "gt_track_id": 285,
+          "track_age_frames": 2,
+          "track_appearance_num": 3,
+          "area_px2": 1991.9,
+          "is_small": false,
+          "box": [
+            51.7,
+            523.4,
+            105.6,
+            560.4
+          ],
+          "in_ref_dense": true,
+          "in_A": false,
+          "was_track_seen_by_B_earlier": false,
+          "is_brand_new_first_frame_of_track": false,
+          "category": "cold_start_never_detected_by_B_yet"
+        }
+      ],
+      "b_only_cases": []
+    }
+  },
+  "standalone_onnx_exports": {
+    "v0base_s2_1024x768.onnx": {
+      "path": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/v0base_s2_1024x768.onnx",
+      "size_mb": 15.31
+    },
+    "v0base_full_dense_1024x768.onnx": {
+      "path": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/v0base_full_dense_1024x768.onnx",
+      "size_mb": 19.75
+    },
+    "v0base_p2_block_dynK_40x40.onnx": {
+      "path": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/v0base_p2_block_dynK_40x40.onnx",
+      "size_mb": 4.44
+    },
+    "p2_dynK_io_shapes": {
+      "input_fg_blocks": [
+        "K",
+        64,
+        40,
+        40
+      ],
+      "output_obj_logits": [
+        "K",
+        1,
+        40,
+        40
+      ]
+    }
+  },
+  "drive_datasets_scan": {
+    ".": {
+      "subdirs": [
+        "01_teacher_provided",
+        "02_self_multimodal",
+        "03_self_vision_only"
+      ],
+      "files": [
+        [
+          "ARCHIVE_INVENTORY.md",
+          0.0
+        ]
+      ]
+    },
+    "01_teacher_provided": {
+      "subdirs": [
+        "aerial_vessels_zenodo7076145",
+        "hyperai_ships_aerial"
+      ],
+      "files": []
+    },
+    "01_teacher_provided/aerial_vessels_zenodo7076145": {
+      "subdirs": [],
+      "files": [
+        [
+          "Annotations.zip",
+          9.7
+        ],
+        [
+          "labels.txt",
+          0.0
+        ],
+        [
+          "test.zip",
+          1569.5
+        ],
+        [
+          "train.zip",
+          13712.3
+        ],
+        [
+          "valid.zip",
+          1668.8
+        ]
+      ]
+    },
+    "01_teacher_provided/hyperai_ships_aerial": {
+      "subdirs": [],
+      "files": [
+        [
+          "ships-in-aerial-images.zip",
+          386.3
+        ]
+      ]
+    },
+    "02_self_multimodal": {
+      "subdirs": [
+        "waterscenes"
+      ],
+      "files": []
+    },
+    "02_self_multimodal/waterscenes": {
+      "subdirs": [
+        "images",
+        "others"
+      ],
+      "files": [
+        [
+          "WaterScenes_Samples.zip",
+          31.4
+        ],
+        [
+          "waterscenes_manifest.json",
+          0.0
+        ]
+      ]
+    },
+    "02_self_multimodal/waterscenes/others": {
+      "subdirs": [],
+      "files": [
+        [
+          "calib.zip",
+          21.8
+        ],
+        [
+          "detection.zip",
+          42.1
+        ],
+        [
+          "free_space.zip",
+          120.0
+        ],
+        [
+          "gps.zip",
+          18.5
+        ],
+        [
+          "imu.zip",
+          20.7
+        ],
+        [
+          "information_list.csv",
+          2.3
+        ],
+        [
+          "instance.zip",
+          48.4
+        ],
+        [
+          "radar.zip",
+          570.7
+        ],
+        [
+          "radar_3_frames.zip",
+          1361.8
+        ],
+        [
+          "radar_5_frames.zip",
+          2074.6
+        ],
+        [
+          "semantic.zip",
+          166.8
+        ],
+        [
+          "test.txt",
+          0.1
+        ],
+        [
+          "train.txt",
+          0.7
+        ],
+        [
+          "val.txt",
+          0.2
+        ],
+        [
+          "waterline.zip",
+          66.4
+        ]
+      ]
+    },
+    "02_self_multimodal/waterscenes/images": {
+      "subdirs": [],
+      "files": [
+        [
+          "image.zip",
+          11395.5
+        ]
+      ]
+    },
+    "03_self_vision_only": {
+      "subdirs": [
+        "lars",
+        "mastr1325",
+        "mods",
+        "seadronessee"
+      ],
+      "files": []
+    },
+    "03_self_vision_only/mastr1325": {
+      "subdirs": [],
+      "files": [
+        [
+          "MaSTr1325_images_512x384.zip",
+          22.1
+        ],
+        [
+          "MaSTr1325_masks_512x384.zip",
+          2.1
+        ]
+      ]
+    },
+    "03_self_vision_only/mods": {
+      "subdirs": [],
+      "files": [
+        [
+          "mods.zip",
+          4328.6
+        ]
+      ]
+    },
+    "03_self_vision_only/lars": {
+      "subdirs": [],
+      "files": [
+        [
+          "lars_manifest.json",
+          0.0
+        ],
+        [
+          "lars_v1.0.0_annotations.zip",
+          23.4
+        ],
+        [
+          "lars_v1.0.0_images.zip",
+          1013.2
+        ],
+        [
+          "lars_v1.0.0_images_seq.zip",
+          14589.1
+        ]
+      ]
+    },
+    "03_self_vision_only/seadronessee": {
+      "subdirs": [],
+      "files": [
+        [
+          "SeaDronesSee_ODv2_YOLO.tar.zst",
+          7331.2
+        ],
+        [
+          "seadronessee_manifest.json",
+          0.0
+        ]
+      ]
+    }
+  }
+}

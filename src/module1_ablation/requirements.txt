@@ -1,0 +1,13 @@
+# Module 1 三组消融实验 (v0_base / v1_freq / v2_lrformer) 专属依赖
+# 隔离安装于 /content/envs/ours_m1_env
+timm>=1.0.7
+transformers>=4.45.0
+einops>=0.7.0
+scipy>=1.11
+pandas>=2.1
+opencv-python-headless>=4.9
+tqdm>=4.66
+Pillow>=10.0
+matplotlib>=3.8
+onnx>=1.16.0
+onnxscript>=0.1.0
