@@ -24,7 +24,8 @@
 ```text
 .
 ├── configs/
-│   └── locked_prototype_v0base.yaml # 已定型原型参数唯一真值表（默认档 0.60+A 与可选防漏档）
+│   ├── locked_prototype_v0base.yaml # 已定型原型参数唯一真值表（默认档 0.60+A 与可选防漏档）
+│   └── assets_sha256.json           # 云盘部署 ONNX 与权重 SHA256 校验清单（配合脚本核验）
 ├── docs/
 │   ├── patent_framework.md          # 专利技术方案总骨架（v2.0 实验定型更新版）
 │   ├── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
@@ -38,13 +39,18 @@
 │   ├── exp03_2x2_factorial_attribution/
 │   ├── exp04_trajectory_audit_and_wakeup_sweep/
 │   └── exp05_trt_e2e_p95_and_onnx_package/
+├── scripts/
+│   └── verify_assets_sha256.py      # 云盘 ONNX/权重 SHA256 自动化生成与上机完整性核验脚本
 ├── src/
 │   ├── module1_ablation/            # 实验一：模块一三组主干消融（v0_base / FreqFusion / LRFormer-T）
 │   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测 + 制图脚本
+├── tests/
+│   └── test_closedloop_sanity.py    # 零数据轻量防回归冒烟测试（unfold 等价性 / S4 四态 / 首次检出延迟）
 ├── results/
 │   ├── module1/                     # 实验一 LaRS + WaterScenes 原始消融汇总表 (.md / .csv)
 │   └── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
-└── requirements-deploy.txt          # 机载推理端精简依赖
+├── requirements-deploy.txt          # 机载推理端精简依赖
+└── requirements-train.txt           # 统一训练、消融、ONNX 导出与绘图依赖
 ```
 
 > 快速浏览五轮实验分项报告与可视化图表：[experiments/README.md](experiments/README.md)
@@ -62,11 +68,31 @@
 将 Google Drive `deploy_onnx/` 中的 3 个单文件 `.onnx` 连同本仓库 `src/closedloop_p2_s4/bench_trt_e2e_p95.py` 和 `s4_observability_verifier.py` 拷至目标机载设备，换用**未参与调参的独立连续视频验证集**运行：
 
 ```bash
-python3 bench_trt_e2e_p95.py \
+# 1) 校验拷贝至机载端的 ONNX 文件完整性（先在 Colab 回填 configs/assets_sha256.json）
+python3 scripts/verify_assets_sha256.py --verify --deploy_dir ./deploy_onnx --manifest configs/assets_sha256.json
+
+# 2) 在独立标注验证集上运行全链路验收（含真实解码+H2D 耗时与轨迹级首次检出延迟）
+python3 src/closedloop_p2_s4/bench_trt_e2e_p95.py \
     --onnx_dir ./deploy_onnx \
     --data_root /path/to/independent_val_videos \
+    --config configs/locked_prototype_v0base.yaml \
+    --include_io \
     --engine_dir ./trt_engines_orin \
     --out_json ./orin_trt_fp16_e2e_p95_report.json
+
+# 或直接输入独立 .mp4 实飞视频测试真实解码 + 推理延迟：
+python3 src/closedloop_p2_s4/bench_trt_e2e_p95.py \
+    --onnx_dir ./deploy_onnx \
+    --video_path /path/to/independent_flight.mp4 \
+    --config configs/locked_prototype_v0base.yaml \
+    --include_io \
+    --engine_dir ./trt_engines_orin \
+    --out_json ./orin_mp4_e2e_p95_report.json
 ```
 
-> 注：脚本已自动兼容 TensorRT 8/10（开启 `BuilderFlag.FP16`）与 TensorRT 11+（`BuilderFlag.TF32`），并在同一进程内逐帧计入 `S2 → 取块 → 动态 K 跑 P2 → 合框/NMS → S4` 真实整帧耗时；正式上机验收时建议额外计入真实视频解码/H2D 拷贝开销与首次检出延迟。
+### 快速冒烟测试（零外部数据 / CPU 3 秒跑完）
+```bash
+pytest -v tests/test_closedloop_sanity.py
+```
+
+> 注：脚本已自动兼容 TensorRT 8/10（开启 `BuilderFlag.FP16`）与 TensorRT 11+（`BuilderFlag.TF32`），并在同一进程内逐帧计入 `S2 → 取块 → 动态 K 跑 P2 → 合框/NMS → S4` 真实整帧耗时；加上 `--include_io` 后将同步单独统计真实视频解码 + 缩放到 `1024×768` + 归一化 + H2D 拷贝开销，且在有标注序列上自动输出轨迹级首次检出延迟（帧数与毫秒）。

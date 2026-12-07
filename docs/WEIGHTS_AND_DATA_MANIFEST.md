@@ -9,22 +9,35 @@
 - **Google Drive 目录**：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/`
 - **特性**：全部权重已内联打包为**单文件 `.onnx`**（无需额外 `.onnx.data` 伴生文件），已通过 `onnx.checker.check_model` 与 NVIDIA L4 TensorRT 11.5 端到端实测验证。
 
-| 文件名 | 大小 | 输入张量与形状 | 输出张量与形状 | 用途 |
-|:---|---:|:---|:---|:---|
-| `v0base_full_dense_1024x768.onnx` | `19.75 MB` | `image`: `[1, 3, 768, 1024]` | `act_logits`, `obj_logits`, `reg_pred`, `cls_logits` | 全图稠密对照基准 (`Dense + S4`) |
-| `v0base_s2_1024x768.onnx` | `15.31 MB` | `image`: `[1, 3, 768, 1024]` | `F_fg [1,64,192,256]`, `F_bg [1,64,192,256]`, `act_prob [1,1,192,256]` | 稀疏管线 S2 主干 + 前背景分离 + $M_{act}$ |
-| `v0base_p2_block_dynK_40x40.onnx` | `4.44 MB` | `fg_blocks`: `['K', 64, 40, 40]`, `bg_blocks`: `['K', 64, 40, 40]` | `obj_logits ['K',1,40,40]`, `reg_pred ['K',4,40,40]`, `cls_logits ['K',5,40,40]` | 动态批维 `K ∈ [1,48]` 按块稀疏 P2 检测头 |
-| `bench_trt_e2e_p95.py` | — | 同本仓库 `src/closedloop_p2_s4/bench_trt_e2e_p95.py` | 输出整帧 P95/P99 JSON 报告 | 机载 TensorRT 整帧压测脚本 |
-| `s4_observability_verifier.py` | — | 同本仓库 `src/closedloop_p2_s4/s4_observability_verifier.py` | S4 时序核验与反馈掩码模块 | 被 `bench_trt_e2e_p95.py` 引用 |
+| 文件名 | 大小 | 输入张量与形状 | 输出张量与形状 | SHA256 校验值 | 用途 |
+|:---|---:|:---|:---|:---|:---|
+| `v0base_full_dense_1024x768.onnx` | `19.75 MB` | `image`: `[1, 3, 768, 1024]` | `act_logits`, `obj_logits`, `reg_pred`, `cls_logits` | `TBD（待在 Colab/机载端生成回填）` | 全图稠密对照基准 (`Dense + S4`) |
+| `v0base_s2_1024x768.onnx` | `15.31 MB` | `image`: `[1, 3, 768, 1024]` | `F_fg [1,64,192,256]`, `F_bg [1,64,192,256]`, `act_prob [1,1,192,256]` | `TBD（待在 Colab/机载端生成回填）` | 稀疏管线 S2 主干 + 前背景分离 + $M_{act}$ |
+| `v0base_p2_block_dynK_40x40.onnx` | `4.44 MB` | `fg_blocks`: `['K', 64, 40, 40]`, `bg_blocks`: `['K', 64, 40, 40]` | `obj_logits ['K',1,40,40]`, `reg_pred ['K',4,40,40]`, `cls_logits ['K',5,40,40]` | `TBD（待在 Colab/机载端生成回填）` | 动态批维 `K ∈ [1,48]` 按块稀疏 P2 检测头 |
+| `bench_trt_e2e_p95.py` | — | 同本仓库 `src/closedloop_p2_s4/bench_trt_e2e_p95.py` | 输出整帧 P95/P99、解码+H2D 与首次检出延迟 JSON | 随 Git 版本管理 | 机载 TensorRT 整帧压测脚本 |
+| `s4_observability_verifier.py` | — | 同本仓库 `src/closedloop_p2_s4/s4_observability_verifier.py` | S4 时序核验与反馈掩码模块 | 随 Git 版本管理 | 被 `bench_trt_e2e_p95.py` 引用 |
+
+> **SHA256 自动化生成与上机校验**：
+> 在已挂载 Google Drive 的 Colab 终端运行以下命令即可生成 `configs/assets_sha256.json` 并回填上表（严禁手工估算哈希）：
+> ```bash
+> python3 scripts/verify_assets_sha256.py --generate \
+>   --deploy_dir /content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx \
+>   --weights_dir /content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights \
+>   --out_file configs/assets_sha256.json
+> ```
+> 拷贝文件至目标机载设备（如 Jetson Orin）后，运行以下命令核验文件完整性，防止传输损坏或误用旧版静态 `batch=8` ONNX：
+> ```bash
+> python3 scripts/verify_assets_sha256.py --verify --deploy_dir ./deploy_onnx --manifest configs/assets_sha256.json
+> ```
 
 ---
 
 ## 二、训练权重 Checkpoints
 
-| 资产名称 | Google Drive 精确路径 | 对应实验 | 说明 |
-|:---|:---|:---|:---|
-| `exp1_v0base_seadronessee_fixed.pth` | `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/exp1_v0base_seadronessee_fixed.pth` | 实验 02～05 | 锁定版 `v0_base` + 4 层 P2 解耦头（`Softplus+0.5` 修复回归，4.90M） |
-| 模块一 9 组消融权重与日志 | `/content/drive/MyDrive/seg_benchmark/models/04_ours/m1_ablation/` | 实验 01 | `v0_base` / `v1_freq` / `v2_lrformer` 在 LaRS 与 WaterScenes 上的权重、CSV 与可视化 |
+| 资产名称 | Google Drive 精确路径 | SHA256 校验值 | 对应实验 | 说明 |
+|:---|:---|:---|:---|:---|
+| `exp1_v0base_seadronessee_fixed.pth` | `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/exp1_v0base_seadronessee_fixed.pth` | `TBD（待回填）` | 实验 02～05 | 锁定版 `v0_base` + 4 层 P2 解耦头（`Softplus+0.5` 修复回归，4.90M） |
+| 模块一 9 组消融权重与日志 | `/content/drive/MyDrive/seg_benchmark/models/04_ours/m1_ablation/` | — | 实验 01 | `v0_base` / `v1_freq` / `v2_lrformer` 在 LaRS 与 WaterScenes 上的权重、CSV 与可视化 |
 
 > 注：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/` 中早期实验 03 导出的 `exp1_*_8x40x40.onnx` 为静态 batch=8 且带 `.onnx.data` 外部权重，**已被 `deploy_onnx/` 下的单文件动态 `K` 版本取代，上机请一律使用 `deploy_onnx/`**。
 

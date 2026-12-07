@@ -12,7 +12,6 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from transformers import SegformerConfig, SegformerModel
 
 
 class ConvBNReLU(nn.Module):
@@ -127,6 +126,8 @@ class V0BaseClosedLoopDetector(nn.Module):
         self.num_classes = num_classes
         self.stride = 4
         self.use_radar_gate = use_radar_gate
+
+        from transformers import SegformerConfig, SegformerModel
 
         if pretrained:
             self.encoder = SegformerModel.from_pretrained("nvidia/mit-b0")

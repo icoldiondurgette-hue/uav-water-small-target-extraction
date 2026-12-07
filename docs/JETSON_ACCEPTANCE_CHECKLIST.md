@@ -12,8 +12,19 @@
   sudo nvpmodel -m 0          # 按目标机载实际允许功耗档位设定并记录
   sudo jetson_clocks          # 锁定稳定频率后再测
   ```
-- [ ] **拷贝单文件部署包**：从 Google Drive `exp1_closedloop/deploy_onnx/` 拷贝 3 个单文件 `.onnx`（无需 `.onnx.data`）及 `bench_trt_e2e_p95.py`、`s4_observability_verifier.py`。
+- [ ] **拷贝单文件部署包并核验 SHA256**：从 Google Drive `exp1_closedloop/deploy_onnx/` 拷贝 3 个单文件 `.onnx`（无需 `.onnx.data`），运行 `python3 scripts/verify_assets_sha256.py --verify --deploy_dir ./deploy_onnx --manifest configs/assets_sha256.json` 确认文件完整无损。
 - [ ] **安装极简部署依赖**：`pip install -r requirements-deploy.txt`（TensorRT 直接使用 JetPack 系统预装版本）。
+- [ ] **运行含解码+H2D与首次检出延迟的一键验收命令**：
+  ```bash
+  python3 src/closedloop_p2_s4/bench_trt_e2e_p95.py \
+      --onnx_dir ./deploy_onnx \
+      --data_root /path/to/independent_val_videos \
+      --config configs/locked_prototype_v0base.yaml \
+      --include_io \
+      --engine_dir ./trt_engines_orin \
+      --out_json ./results/edge_acceptance/orin_trt_fp16_e2e_p95_report.json
+  ```
+  *(如测试无标注 `.mp4` 实飞视频，将 `--data_root` 替换为 `--video_path /path/to/flight.mp4` 即可。)*
 
 ---
 

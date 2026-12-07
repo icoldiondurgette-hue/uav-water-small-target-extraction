@@ -1,0 +1,26 @@
+# Unified training, ablation, ONNX export, and figure generation dependencies
+# Tested on Linux GPU (NVIDIA A100 / L4, Python 3.10–3.12, PyTorch 2.x + CUDA)
+# Note: Install torch / torchvision matching your CUDA version first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# Core scientific & vision stack
+numpy>=1.24.0
+scipy>=1.11.0
+pandas>=2.1.0
+Pillow>=10.0.0
+opencv-python-headless>=4.9.0
+pyyaml>=6.0
+tqdm>=4.66.0
+
+# Model backbones & modules (Module 1 ablation + v0_base closed-loop)
+timm>=1.0.7
+transformers>=4.45.0
+einops>=0.7.0
+
+# ONNX single-file export & verification
+onnx>=1.16.0
+onnxscript>=0.1.0
+
+# Visualization & sanity testing
+matplotlib>=3.8.0
+pytest>=8.0.0
