@@ -1,0 +1,5 @@
+mode,e2e_mean_ms,e2e_p50_ms,e2e_p95_ms,e2e_p99_ms,e2e_max_ms,stage_trt_mean_ms,stage_decode_nms_mean_ms,stage_s4_mean_ms,k_mean,k_p95,active_tile_pct,recall,small_recall,precision,f1,p95_speedup_vs_dense,p95_saved_ms_vs_dense,stage_s2_mean_ms,stage_gather_mean_ms,stage_p2_mean_ms,stage_merge_nms_mean_ms
+Dense + S4,21.94,21.36,22.24,22.54,190.56,19.22,2.03,0.69,48.0,48,100.0,0.8986,0.9303,0.7911,0.8414,1.0,0.0,,,,
+0.60 + A (Sparse NoFB),19.42,19.32,20.78,21.69,24.0,,,0.68,9.45,18,19.69,0.8986,0.9303,0.79,0.8408,1.07,1.46,14.89,0.52,1.36,1.97
+0.92 + B (Sparse PosFB),19.99,19.77,21.72,22.2,23.63,,,0.67,12.16,23,25.34,0.8918,0.9258,0.7918,0.8388,1.024,0.52,14.91,0.78,1.68,1.95
+0.92 + D (PosFB+Wk30),20.25,19.82,22.21,25.12,26.09,,,0.67,13.61,25,28.35,0.8926,0.9269,0.7919,0.8393,1.001,0.03,14.96,0.78,1.89,1.96

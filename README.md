@@ -26,27 +26,23 @@
 ├── docs/
 │   ├── patent_framework.md          # 专利技术方案总骨架（v2.0 实验定型更新版）
 │   └── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
+├── experiments/                     # 五轮实验分目录成果展示（报告 + CSV + 可视化图）
+│   ├── README.md                    # 五轮实验成果总索引
+│   ├── figures/                     # 由原始实测数据生成的 4 张核心汇总图 (.png)
+│   ├── exp01_module1_backbone_ablation/
+│   ├── exp02_block_sparse_p2_and_stress/
+│   ├── exp03_2x2_factorial_attribution/
+│   ├── exp04_trajectory_audit_and_wakeup_sweep/
+│   └── exp05_trt_e2e_p95_and_onnx_package/
 ├── src/
 │   ├── module1_ablation/            # 实验一：模块一三组主干消融（v0_base / FreqFusion / LRFormer-T）
-│   │   ├── models_m1.py
-│   │   ├── datasets_m1.py
-│   │   ├── metrics_m1.py
-│   │   ├── train_eval_m1.py
-│   │   ├── summarize_m1_results.py
-│   │   └── requirements.txt
-│   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测
-│       ├── p2_block_detector.py
-│       ├── s4_observability_verifier.py
-│       ├── train_eval_exp1_closedloop.py
-│       ├── finetune_and_eval.py
-│       ├── stress_profile.py
-│       ├── run_exp1_2x2_ablation.py
-│       ├── run_exp1_audit_and_export.py
-│       └── bench_trt_e2e_p95.py     # 可直接上 Jetson Orin 跑的 TensorRT 整帧逐帧 P95 脚本
+│   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测 + 制图脚本
 └── results/
-    ├── module1/                     # 实验一 LaRS + WaterScenes 消融汇总表 (.md / .csv)
-    └── exp1_closedloop/             # 实验二~五全套实测 JSON / CSV / Markdown 报告
+    ├── module1/                     # 实验一 LaRS + WaterScenes 原始消融汇总表 (.md / .csv)
+    └── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
 ```
+
+> 快速浏览五轮实验分项报告与可视化图表：[experiments/README.md](experiments/README.md)
 
 > **模型权重与部署 ONNX 存放位置（Google Drive，不入 Git 仓库）**：  
 > `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/`
