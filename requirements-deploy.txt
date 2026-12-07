@@ -1,0 +1,6 @@
+# Minimal runtime dependencies for bench_trt_e2e_p95.py on Jetson Orin / Linux GPU
+# Note: On Jetson Orin (JetPack 6), use the system pre-installed TensorRT and Jetson PyTorch wheel.
+numpy>=1.24.0
+opencv-python-headless>=4.8.0
+scipy>=1.10.0
+pyyaml>=6.0

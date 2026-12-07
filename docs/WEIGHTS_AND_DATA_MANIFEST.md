@@ -1,0 +1,40 @@
+# 权重、部署 ONNX 与数据集云盘资产清单（Google Drive）
+
+大体积二进制权重、ONNX 模型及原始数据集均受 `.gitignore` 拦截不进入 Git 仓库，统一保存在 Google Drive `/content/drive/MyDrive/seg_benchmark/` 下。本文档记录所有关键文件的**精确路径、体量与用途映射**，方便复现与上机拷贝。
+
+---
+
+## 一、机载部署级单文件 ONNX 包（已验证，推荐上机使用）
+
+- **Google Drive 目录**：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/`
+- **特性**：全部权重已内联打包为**单文件 `.onnx`**（无需额外 `.onnx.data` 伴生文件），已通过 `onnx.checker.check_model` 与 NVIDIA L4 TensorRT 11.5 端到端实测验证。
+
+| 文件名 | 大小 | 输入张量与形状 | 输出张量与形状 | 用途 |
+|:---|---:|:---|:---|:---|
+| `v0base_full_dense_1024x768.onnx` | `19.75 MB` | `image`: `[1, 3, 768, 1024]` | `act_logits`, `obj_logits`, `reg_pred`, `cls_logits` | 全图稠密对照基准 (`Dense + S4`) |
+| `v0base_s2_1024x768.onnx` | `15.31 MB` | `image`: `[1, 3, 768, 1024]` | `F_fg [1,64,192,256]`, `F_bg [1,64,192,256]`, `act_prob [1,1,192,256]` | 稀疏管线 S2 主干 + 前背景分离 + $M_{act}$ |
+| `v0base_p2_block_dynK_40x40.onnx` | `4.44 MB` | `fg_blocks`: `['K', 64, 40, 40]`, `bg_blocks`: `['K', 64, 40, 40]` | `obj_logits ['K',1,40,40]`, `reg_pred ['K',4,40,40]`, `cls_logits ['K',5,40,40]` | 动态批维 `K ∈ [1,48]` 按块稀疏 P2 检测头 |
+| `bench_trt_e2e_p95.py` | — | 同本仓库 `src/closedloop_p2_s4/bench_trt_e2e_p95.py` | 输出整帧 P95/P99 JSON 报告 | 机载 TensorRT 整帧压测脚本 |
+| `s4_observability_verifier.py` | — | 同本仓库 `src/closedloop_p2_s4/s4_observability_verifier.py` | S4 时序核验与反馈掩码模块 | 被 `bench_trt_e2e_p95.py` 引用 |
+
+---
+
+## 二、训练权重 Checkpoints
+
+| 资产名称 | Google Drive 精确路径 | 对应实验 | 说明 |
+|:---|:---|:---|:---|
+| `exp1_v0base_seadronessee_fixed.pth` | `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/exp1_v0base_seadronessee_fixed.pth` | 实验 02～05 | 锁定版 `v0_base` + 4 层 P2 解耦头（`Softplus+0.5` 修复回归，4.90M） |
+| 模块一 9 组消融权重与日志 | `/content/drive/MyDrive/seg_benchmark/models/04_ours/m1_ablation/` | 实验 01 | `v0_base` / `v1_freq` / `v2_lrformer` 在 LaRS 与 WaterScenes 上的权重、CSV 与可视化 |
+
+> 注：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/` 中早期实验 03 导出的 `exp1_*_8x40x40.onnx` 为静态 batch=8 且带 `.onnx.data` 外部权重，**已被 `deploy_onnx/` 下的单文件动态 `K` 版本取代，上机请一律使用 `deploy_onnx/`**。
+
+---
+
+## 三、原始数据集目录映射
+
+| 数据集 | Google Drive 路径 | 主要文件与用途 |
+|:---|:---|:---|
+| **LaRS v1.0.0** | `datasets_raw/03_self_vision_only/lars/` | `lars_v1.0.0_images.zip` (1.01 GB) + `lars_v1.0.0_annotations.zip` (23.4 MB) → 实验 01 Stage A 全量训练/验证（跳过了 14.59 GB 序列包） |
+| **WaterScenes** | `datasets_raw/02_self_multimodal/waterscenes/` | `WaterScenes_Samples.zip` (31.4 MB) → 实验 01 Stage B RGB vs RGB+Radar5；完整版位于 `images/image.zip` (11.40 GB) 与 `others/`（含 `radar.zip`, `radar_3_frames.zip`, `radar_5_frames.zip`, `detection.zip`, `gps.zip`, `imu.zip`, `information_list.csv`） |
+| **SeaDronesSee ODv2** | `datasets_raw/03_self_vision_only/seadronessee/` | `SeaDronesSee_ODv2_YOLO.tar.zst` (7.33 GB) → 实验 02～05 真实连续低空航拍视频（验证集前 3 段最长连续片段共 354 帧 / 2,486 GT / 1,751 小目标） |
+| **其他备选数据集** | `datasets_raw/01_teacher_provided/` & `03_self_vision_only/` | `aerial_vessels_zenodo7076145`、`hyperai_ships_aerial`、`mastr1325`、`mods`（可用于后续独立泛化验证） |

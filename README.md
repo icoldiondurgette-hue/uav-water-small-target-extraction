@@ -23,9 +23,13 @@
 
 ```text
 .
+├── configs/
+│   └── locked_prototype_v0base.yaml # 已定型原型参数唯一真值表（默认档 0.60+A 与可选防漏档）
 ├── docs/
 │   ├── patent_framework.md          # 专利技术方案总骨架（v2.0 实验定型更新版）
-│   └── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
+│   ├── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
+│   ├── WEIGHTS_AND_DATA_MANIFEST.md # Google Drive 权重、单文件 ONNX 与数据集精确路径清单
+│   └── JETSON_ACCEPTANCE_CHECKLIST.md # 目标机载设备（Jetson Orin）正式验收规程
 ├── experiments/                     # 五轮实验分目录成果展示（报告 + CSV + 可视化图）
 │   ├── README.md                    # 五轮实验成果总索引
 │   ├── figures/                     # 由原始实测数据生成的 4 张核心汇总图 (.png)
@@ -37,9 +41,10 @@
 ├── src/
 │   ├── module1_ablation/            # 实验一：模块一三组主干消融（v0_base / FreqFusion / LRFormer-T）
 │   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测 + 制图脚本
-└── results/
-    ├── module1/                     # 实验一 LaRS + WaterScenes 原始消融汇总表 (.md / .csv)
-    └── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
+├── results/
+│   ├── module1/                     # 实验一 LaRS + WaterScenes 原始消融汇总表 (.md / .csv)
+│   └── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
+└── requirements-deploy.txt          # 机载推理端精简依赖
 ```
 
 > 快速浏览五轮实验分项报告与可视化图表：[experiments/README.md](experiments/README.md)

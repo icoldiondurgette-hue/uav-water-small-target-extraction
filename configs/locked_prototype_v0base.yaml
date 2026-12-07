@@ -1,0 +1,80 @@
+# Locked Pure-Vision Prototype Configuration (v2.0)
+# Single source of truth for deployment & patent embodiment parameters.
+
+project:
+  name: uav-water-small-target-extraction
+  patent_title: "一种利用无人设备快速提取水面中小型目标的方法与装置"
+  prototype_status: "pure_vision_locked_pending_edge_acceptance"
+
+model:
+  backbone: "v0_base"               # SegFormer-B0 + UNet 1/4 skip + FarSeg++
+  encoder: "nvidia/mit-b0"
+  s2_dim: 64
+  p2_head_dim: 128
+  p2_head_convs: 4
+  p2_reg_activation: "softplus_plus_0.5"
+  num_classes: 5                    # SeaDronesSee ODv2 classes
+  params_total_m: 4.90
+  params_s2_m: 3.86
+
+input:
+  width: 1024
+  height: 768
+  p2_stride: 4                      # P2 feature map = 192 x 256
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+sparse_tiling:
+  tile_size: 32                     # 6 x 8 = 48 tiles at 192 x 256
+  halo: 4                           # 40 x 40 per active block
+  n_total_tiles: 48
+  gather_impl: "gpu_vectorized_pad_unfold"
+  trt_dynamic_k_profile:
+    min_k: 1
+    opt_k: 12
+    max_k: 48
+
+decode:
+  score_formula: "sqrt(sigmoid(obj) * max(sigmoid(cls)))"
+  score_thresh: 0.30
+  nms_iou: 0.50
+  pre_nms_topk: 500
+  max_dets: 100
+
+s4_verifier:
+  enabled: true
+  vis_high: 0.45
+  vis_med: 0.30
+  radar_mode: "vision_only_fallback"   # Multimodal 4D radar S4 pending continuous-clip test
+
+operating_modes:
+  default_normal:
+    id: "0.60_A"
+    description: "Locked default pure-vision baseline (zero miss vs Dense+S4 on 354 val frames)"
+    act_thresh: 0.60
+    use_pos_feedback: false
+    wakeup_interval: 0
+    l4_trt11_tf32_e2e_p95_ms: 20.78
+    val_small_recall: 0.9303
+    active_tile_pct: 19.69
+
+  optional_high_sparsity_posfb:
+    id: "0.92_B"
+    description: "Optional anti-miss mode under aggressive sparsity (recovers 92/100 small misses)"
+    act_thresh: 0.92
+    use_pos_feedback: true
+    wakeup_interval: 0
+    l4_trt11_tf32_e2e_p95_ms: 21.72
+    val_small_recall: 0.9258
+    active_tile_pct: 25.34
+
+  optional_coldstart_wakeup:
+    id: "0.92_D_N30"
+    description: "Optional cold-start fallback (N=30 avoids K_p95=48 saturation; monitor P99)"
+    act_thresh: 0.92
+    use_pos_feedback: true
+    wakeup_interval: 30
+    l4_trt11_tf32_e2e_p95_ms: 22.21
+    l4_trt11_tf32_e2e_p99_ms: 25.12
+    val_small_recall: 0.9269
+    active_tile_pct: 28.35
