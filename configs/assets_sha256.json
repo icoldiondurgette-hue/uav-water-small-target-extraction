@@ -1,22 +1,22 @@
 {
   "v0base_full_dense_1024x768.onnx": {
-    "sha256": "TBD_RUN_VERIFY_ASSETS_SHA256_GENERATE",
-    "size_mb": 19.75,
+    "sha256": "e55df4bc34ceac39178d4d82998c0f86767d661360418db6ce13ac5ca7cf7efe",
+    "size_mb": 18.84,
     "role": "deploy_onnx"
   },
   "v0base_s2_1024x768.onnx": {
-    "sha256": "TBD_RUN_VERIFY_ASSETS_SHA256_GENERATE",
-    "size_mb": 15.31,
+    "sha256": "da49dfc27527b871198e7043ad04b6d07cab26980e253f8d8d7d56834e993343",
+    "size_mb": 14.60,
     "role": "deploy_onnx"
   },
   "v0base_p2_block_dynK_40x40.onnx": {
-    "sha256": "TBD_RUN_VERIFY_ASSETS_SHA256_GENERATE",
-    "size_mb": 4.44,
+    "sha256": "3f7fec38d2768bf48742f3dcfa1d59e855e39e52d37262b6b4ab2dba6a266d92",
+    "size_mb": 4.23,
     "role": "deploy_onnx"
   },
   "exp1_v0base_seadronessee_fixed.pth": {
-    "sha256": "TBD_RUN_VERIFY_ASSETS_SHA256_GENERATE",
-    "size_mb": null,
+    "sha256": "02f1e49fec8a70fd9a42d56940eaaadb34d81b6af9e2a8f5fef90f7a7c8ce835",
+    "size_mb": 18.83,
     "role": "checkpoint"
   }
 }
