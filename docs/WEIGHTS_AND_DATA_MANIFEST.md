@@ -39,6 +39,20 @@
 | `exp1_v0base_seadronessee_fixed.pth` | `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/exp1_v0base_seadronessee_fixed.pth` | `02f1e49fec8a70fd9a42d56940eaaadb34d81b6af9e2a8f5fef90f7a7c8ce835` | 实验 02～05 | 锁定版 `v0_base` + 4 层 P2 解耦头（`Softplus+0.5` 修复回归，4.90M，`18.83 MiB`） |
 | 模块一 9 组消融权重与日志 | `/content/drive/MyDrive/seg_benchmark/models/04_ours/m1_ablation/` | — | 实验 01 | `v0_base` / `v1_freq` / `v2_lrformer` 在 LaRS 与 WaterScenes 上的权重、CSV 与可视化 |
 
+### Exp2b 轻量学生蒸馏权重（已同步托管至本私有仓库 GitHub Release `exp2b-mnv3-v1.0`）
+
+> 为遵守 `.gitignore` 不膨胀 Git 提交历史，以下 `.pth` 模型权重与全量划分清单均上传至本私有仓库的 **GitHub Release [`exp2b-mnv3-v1.0`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2b-mnv3-v1.0)**（同时保留 Google Drive `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2b_s2_cont_and_mnv3/` 原始备份）：
+
+| 资产名称 | 大小 | SHA256 校验值 | 角色与实测指标 |
+|:---|---:|:---|:---|
+| **`stage2_full_target_met_ep03.pth`** | `8.66 MiB` | `6f46df75526ece12d501e32859626e4248da2dd3e07277ae41f5c21c80123e30` | **【最终锁定达标权重】** `MobileNetV3-Small`（`2.213M` / `S2=1.103M`），锁定 `act_thr=0.85`：`calib` `64.81% / 3.959 FP/f / 5.94 块`，独立 `eval` `73.69% / AP_small 0.2485 / AP50 0.5944 / 4.816 FP/f / 5.77 块` |
+| `stage2_full_ckpt_ep03.pth` | `25.76 MiB` | `c6d2e07c10d0f804f26bbb862785a13421eea7d7e7b71740a570332befa80c5a` | 全量组 Ep 03（`step=3,348`）完整可续训断点（含模型、AdamW 优化器、LR 调度、AMP scaler 与随机状态） |
+| `stage2_mnv3_init_seed42.pth` | `8.65 MiB` | `684753562d924777f26e5372084c39d85660cd6c555cc7c05d6fbea0d35f8c05` | Stage 2 对照组（1,800 张）与全量组（8,930 张）共用 `seed=42` 确定性初始权重 |
+| `stage2_ep18.pth` | `8.65 MiB` | `a72ba5bf4f6fe812f6ebe2d727dbd9fade5df6ca93a1b3df27942c1032275052` | 1,800 张对照组召回峰值权重（Ep 18 `thr=0.65`：`calib 65.54% / 4.683 FP/f`） |
+| `stage2_closest_sparse.pth` | `8.66 MiB` | `9ec7839252bc0322a2ae17ee34236292483457a0a96f34d7918a2143f30396a6` | 1,800 张对照组满足 `FP≤4.26` 最优权重（Ep 12 `thr=0.70`：`calib 60.87% / 3.988 FP/f`） |
+| `stage1_ep02.pth` | `5.06 MiB` | `df5d1faf55391852f918b33fc73f585f6c9fabaf24c3b08d3ebd1e7ace1db78a` | Stage 1 原 `0.18M` DSConv 续训最优权重（Ep 02 `thr=0.40`：`calib 40.91% / 5.893 FP/f`） |
+| `split_manifest_full8930.json` | `3.04 MiB` | `976632ea00a87abc96979c83bc4fb4e81672b54b42aae6cff804d47540c0c443` | 全量 `8,930 train / 413 calib / 412 eval` 零重叠精确划分清单 |
+
 > 注：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/` 中早期实验 03 导出的 `exp1_*_8x40x40.onnx` 为静态 batch=8 且带 `.onnx.data` 外部权重，**已被 `deploy_onnx/` 下的单文件动态 `K` 版本取代，上机请一律使用 `deploy_onnx/`**。
 
 ---

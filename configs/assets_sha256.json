@@ -18,5 +18,47 @@
     "sha256": "02f1e49fec8a70fd9a42d56940eaaadb34d81b6af9e2a8f5fef90f7a7c8ce835",
     "size_mb": 18.83,
     "role": "checkpoint"
+  },
+  "stage2_full_target_met_ep03.pth": {
+    "sha256": "6f46df75526ece12d501e32859626e4248da2dd3e07277ae41f5c21c80123e30",
+    "size_mb": 8.66,
+    "role": "exp2b_locked_student_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "stage2_full_ckpt_ep03.pth": {
+    "sha256": "c6d2e07c10d0f804f26bbb862785a13421eea7d7e7b71740a570332befa80c5a",
+    "size_mb": 25.76,
+    "role": "exp2b_full_resume_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "stage2_mnv3_init_seed42.pth": {
+    "sha256": "684753562d924777f26e5372084c39d85660cd6c555cc7c05d6fbea0d35f8c05",
+    "size_mb": 8.65,
+    "role": "exp2b_deterministic_init_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "stage2_ep18.pth": {
+    "sha256": "a72ba5bf4f6fe812f6ebe2d727dbd9fade5df6ca93a1b3df27942c1032275052",
+    "size_mb": 8.65,
+    "role": "exp2b_control_1800_peak_recall_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "stage2_closest_sparse.pth": {
+    "sha256": "9ec7839252bc0322a2ae17ee34236292483457a0a96f34d7918a2143f30396a6",
+    "size_mb": 8.66,
+    "role": "exp2b_control_1800_fp_compliant_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "stage1_ep02.pth": {
+    "sha256": "df5d1faf55391852f918b33fc73f585f6c9fabaf24c3b08d3ebd1e7ace1db78a",
+    "size_mb": 5.06,
+    "role": "exp2b_stage1_dsconv_best_checkpoint",
+    "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "split_manifest_full8930.json": {
+    "sha256": "976632ea00a87abc96979c83bc4fb4e81672b54b42aae6cff804d47540c0c443",
+    "size_mb": 3.04,
+    "role": "exp2b_full8930_split_manifest",
+    "github_release_tag": "exp2b-mnv3-v1.0"
   }
 }

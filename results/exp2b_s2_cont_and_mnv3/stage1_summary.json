@@ -1,0 +1,94 @@
+{
+  "stage": 1,
+  "arch": "dsconv",
+  "target_met": false,
+  "target_reached_info": null,
+  "best_closest_fp_compliant": null,
+  "best_closest_overall_recall": {
+    "epoch": 2,
+    "ckpt_path": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2b_s2_cont_and_mnv3/weights/stage1_ep02.pth",
+    "metrics": {
+      "act_thr": 0.4,
+      "small_tp": 945,
+      "small_total": 2310,
+      "small_recall": 0.4091,
+      "small_recall_class_aware": 0.3433,
+      "fp_per_frame": 5.893,
+      "f1": 0.4043,
+      "AP_small": 0.061,
+      "AP50": 0.2413,
+      "active_tiles_mean": 10.2,
+      "active_tile_pct": 21.24,
+      "e2e_p95_ms_a100_pt": 14.57
+    }
+  },
+  "best_dense_ckpt": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2b_s2_cont_and_mnv3/weights/stage1_best_dense.pth",
+  "last_ckpt": "/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2b_s2_cont_and_mnv3/weights/stage1_last.pth",
+  "epochs_completed": 6,
+  "config": {
+    "stage": 1,
+    "arch": "dsconv",
+    "init_desc": "explicit_model_weights_only:/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2_s2_distillation/weights/S2_best.pth",
+    "params_total_m": 1.29,
+    "params_s2_m": 0.18,
+    "params_p2_m": 1.109,
+    "enc_channels": [
+      24,
+      48,
+      96,
+      160
+    ],
+    "mid_dim": 32,
+    "distill_mode": "S2_uniform_no_hard_weight",
+    "loss_weights": {
+      "w_feat": 0.25,
+      "w_actkd": 0.1,
+      "w_keep": 0.25
+    },
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "lrs": [
+      5e-05
+    ],
+    "param_group_names": [
+      "all"
+    ],
+    "scheduler": "CosineAnnealingLR(T_max=6, eta_min=1e-06)",
+    "epochs": 6,
+    "img_size": [
+      1024,
+      768
+    ],
+    "effective_batch_size": 8,
+    "fp16": true,
+    "seed": 42,
+    "stop_criteria": {
+      "calib_sparse_small_tp_min": 1486,
+      "calib_sparse_small_recall_min": 0.6431,
+      "calib_sparse_fp_per_frame_max": 4.26,
+      "score_thresh": 0.3,
+      "s4_on": true,
+      "pos_fb": false,
+      "wakeup": false,
+      "thr_grid": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85
+      ]
+    },
+    "gpu": "NVIDIA A100-SXM4-40GB"
+  }
+}

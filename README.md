@@ -31,29 +31,38 @@
 │   ├── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
 │   ├── WEIGHTS_AND_DATA_MANIFEST.md # Google Drive 权重、单文件 ONNX 与数据集精确路径清单
 │   └── JETSON_ACCEPTANCE_CHECKLIST.md # 目标机载设备（Jetson Orin）正式验收规程
-├── experiments/                     # 五轮实验分目录成果展示（报告 + CSV + 可视化图）
-│   ├── README.md                    # 五轮实验成果总索引
+├── experiments/                     # 六轮实验分目录成果展示（报告 + CSV + 可视化图）
+│   ├── README.md                    # 实验成果总索引
 │   ├── figures/                     # 由原始实测数据生成的 4 张核心汇总图 (.png)
 │   ├── exp01_module1_backbone_ablation/
 │   ├── exp02_block_sparse_p2_and_stress/
 │   ├── exp03_2x2_factorial_attribution/
 │   ├── exp04_trajectory_audit_and_wakeup_sweep/
-│   └── exp05_trt_e2e_p95_and_onnx_package/
+│   ├── exp05_trt_e2e_p95_and_onnx_package/
+│   └── exp06_s2_distillation_mnv3/  # 实验六（Exp2b）：预训练 MobileNetV3-Small 轻量学生蒸馏达标报告
 ├── scripts/
 │   └── verify_assets_sha256.py      # 云盘 ONNX/权重 SHA256 自动化生成与上机完整性核验脚本
 ├── src/
 │   ├── module1_ablation/            # 实验一：模块一三组主干消融（v0_base / FreqFusion / LRFormer-T）
-│   └── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测 + 制图脚本
+│   ├── closedloop_p2_s4/            # 实验二~五：动态块稀疏 P2 + S4 核验 + 2×2 消融 + 轨迹核对 + TRT 压测 + 制图脚本
+│   └── s2_distillation/             # 实验六（Exp2b）：轻量 S2 学生蒸馏训练、校准、全量训练与独立 eval 评估源码
 ├── tests/
 │   └── test_closedloop_sanity.py    # 零数据轻量防回归冒烟测试（unfold 等价性 / S4 四态 / 首次检出延迟）
 ├── results/
 │   ├── module1/                     # 实验一 LaRS + WaterScenes 原始消融汇总表 (.md / .csv)
-│   └── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
+│   ├── exp1_closedloop/             # 实验二~五全套原始实测 JSON / CSV / Markdown 报告
+│   └── exp2b_s2_cont_and_mnv3/      # 实验六（Exp2b）双基线复测、三阶段汇总、配置日志与独立 eval JSON
 ├── requirements-deploy.txt          # 机载推理端精简依赖
 └── requirements-train.txt           # 统一训练、消融、ONNX 导出与绘图依赖
 ```
 
-> 快速浏览五轮实验分项报告与可视化图表：[experiments/README.md](experiments/README.md)
+> 快速浏览各轮实验分项报告与可视化图表：[experiments/README.md](experiments/README.md)
+
+> **轻量学生蒸馏最新突破（Exp2b · `MobileNetV3-Small`，模型权重已上传至本仓库 GitHub Release [`exp2b-mnv3-v1.0`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2b-mnv3-v1.0)）**：  
+> - **架构与体量**：ImageNet 预训练 `MobileNetV3-Small` + 教师初始化 P2 解耦头（总参 **`2.213M`**，S2 仅 **`1.103M`**，较 `v0_base` S2 压缩 **`3.44×`**），锁定 `act_thr = 0.85`；  
+> - **达标与独立 `eval` 确认**：8,930 张官方全量训练仅 **3 轮（`3,348` 步）** 提前达标（`calib` 复核 **`64.81% / 3.959 FP/帧 / 5.94 块`**）；独立 `eval`（412 帧 / 2,303 小目标）类无关小目标召回 **`73.69%`**（与自身 Dense 持平、稀疏 0 漏检）、类感知 **`72.86%`**、**`AP_small = 0.2485`**、**`AP50 = 0.5944`**（超教师）、**`4.816 FP/帧`**、平均激活 **`5.77 / 48`（`12.02%`）** 块（详见 [experiments/exp06_s2_distillation_mnv3/REPORT.md](experiments/exp06_s2_distillation_mnv3/REPORT.md)）；  
+> - **核心权重直接下载**：[`stage2_full_target_met_ep03.pth`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2b-mnv3-v1.0)（`8.66 MiB`）与完整断点/对照权重清单见 [docs/WEIGHTS_AND_DATA_MANIFEST.md](docs/WEIGHTS_AND_DATA_MANIFEST.md)。  
+> - *说明*：目前该轻量学生仅记录了 A100 PyTorch FP16 延迟（`P95 = 18.98 ms`），待导出单文件动态 `K` ONNX 后在 L4 TensorRT 11.5 同配置实测对比；此前锁定的 `v0_base` 默认部署原型保持不变。
 
 > **模型权重与部署 ONNX 存放位置（Google Drive，不入 Git 仓库）**：  
 > `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/deploy_onnx/`
