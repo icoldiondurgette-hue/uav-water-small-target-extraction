@@ -76,51 +76,12 @@ fi
 echo "[Inputs] STUDENT_CKPT=${STUDENT_CKPT}"
 echo "[Inputs] MANIFEST_JSON=${MANIFEST_JSON}"
 
-# 3. Stream-extract ONLY the 412 eval stems + labels from SeaDronesSee_ODv2_YOLO.tar.zst into /tmp
-echo "[Drive] Streaming ONLY eval val images & labels from SeaDronesSee_ODv2_YOLO.tar.zst ..."
-("${RCLONE_BIN}" cat "${DRIVE_SDS_TAR}" || true) | python - "${MANIFEST_JSON}" "${WORKDIR}/sds_val" << 'PYEOF'
-import json, os, sys, tarfile
-import zstandard as zstd
-
-manifest_path, out_root = sys.argv[1], sys.argv[2]
-with open(manifest_path, "r", encoding="utf-8") as f:
-    manifest = json.load(f)
-need_stems = {r["stem"] for r in manifest["splits"]["eval"]}
-print(f"[Extract] Target eval stems: {len(need_stems)}", flush=True)
-
-dctx = zstd.ZstdDecompressor()
-extracted_img = 0
-extracted_lbl = 0
-with dctx.stream_reader(sys.stdin.buffer) as reader:
-    with tarfile.open(fileobj=reader, mode="r|*") as tf:
-        for m in tf:
-            if not m.isfile():
-                continue
-            name = m.name.replace("\\", "/")
-            if "/val/" not in name and not name.startswith("val/"):
-                continue
-            base = os.path.basename(name)
-            stem, ext = os.path.splitext(base)
-            if stem not in need_stems:
-                continue
-            ext_l = ext.lower()
-            if ext_l in (".jpg", ".jpeg", ".png", ".txt"):
-                sub = "labels" if ext_l == ".txt" else "images"
-                dst_dir = os.path.join(out_root, sub)
-                os.makedirs(dst_dir, exist_ok=True)
-                dst_path = os.path.join(dst_dir, base)
-                src_f = tf.extractfile(m)
-                if src_f is not None:
-                    with open(dst_path, "wb") as out_f:
-                        out_f.write(src_f.read())
-                    if ext_l == ".txt":
-                        extracted_lbl += 1
-                    else:
-                        extracted_img += 1
-                    if extracted_img >= len(need_stems) and extracted_lbl >= len(need_stems):
-                        break
-print(f"[Extract] Done: {extracted_img} images, {extracted_lbl} labels -> {out_root}", flush=True)
-PYEOF
+# 3. Fetch compact 248.59 MiB eval412_bundle.tar (412 eval images + 412 labels) into /tmp
+echo "[Drive] Fetching compact eval412_bundle.tar (248.59 MiB) into ${WORKDIR} ..."
+"${RCLONE_BIN}" copy "${DRIVE_EXP2B}/eval412_bundle.tar" "${WORKDIR}" --stats 15s --stats-one-line -v
+tar -xf "${WORKDIR}/eval412_bundle.tar" -C "${WORKDIR}/sds_val"
+rm -f "${WORKDIR}/eval412_bundle.tar"
+echo "[Extract] Ready: $(ls "${WORKDIR}/sds_val/images" | wc -l) images, $(ls "${WORKDIR}/sds_val/labels" | wc -l) labels"
 
 # 4. Export 3 student single-file ONNX models + run same-env 4-group TensorRT FP16 benchmark + box parity audit
 python "${REPO_ROOT}/src/s2_distillation/export_and_bench_mnv3_trt.py" \
