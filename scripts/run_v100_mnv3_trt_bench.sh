@@ -33,9 +33,13 @@ trap cleanup EXIT
 mkdir -p "${WORKDIR}/teacher_onnx" "${WORKDIR}/student_in" "${WORKDIR}/sds_val" "${WORKDIR}/deliverables" "${WORKDIR}/trt_engines"
 
 # 1. Create or reuse persistent /data/cxw/venv (V100 Volta sm_70 -> PyTorch cu124 + TensorRT 10.x FP16)
-if [ ! -x "${VENV_DIR}/bin/python" ]; then
-  echo "[Env] Creating reusable V100 venv at ${VENV_DIR} ..."
-  python3 -m venv "${VENV_DIR}"
+if [ ! -x "${VENV_DIR}/bin/pip" ]; then
+  echo "[Env] Creating reusable V100 venv at ${VENV_DIR} (no sudo required) ..."
+  rm -rf "${VENV_DIR}"
+  if ! python3 -m venv "${VENV_DIR}" 2>/dev/null; then
+    python3 -m venv --without-pip "${VENV_DIR}"
+    curl -fsSL https://bootstrap.pypa.io/get-pip.py | "${VENV_DIR}/bin/python"
+  fi
 fi
 source "${VENV_DIR}/bin/activate"
 
