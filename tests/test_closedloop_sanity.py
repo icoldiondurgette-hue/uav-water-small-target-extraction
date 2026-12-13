@@ -294,6 +294,36 @@ def test_verify_assets_sha256_roundtrip(tmp_path):
     assert "[FAIL] v0base_s2_1024x768.onnx" in r_bad.stdout
 
 
+def test_compute_box_parity_detects_swapped_hits():
+    """Verify per-GT box parity distinguishes identical hit sets from swapped-box ties."""
+    s2_dir = os.path.join(REPO_ROOT, "src", "s2_distillation")
+    if s2_dir not in sys.path:
+        sys.path.insert(0, s2_dir)
+    from eval_metrics import evaluate_detection_detailed
+
+    # Use standalone parity logic via lightweight import check
+    # Build 1 frame with 3 small GT boxes
+    b0 = np.array([10.0, 10.0, 30.0, 30.0], dtype=np.float32)
+    b1 = np.array([100.0, 100.0, 120.0, 120.0], dtype=np.float32)
+    b2 = np.array([200.0, 200.0, 220.0, 220.0], dtype=np.float32)
+    gt = [{"boxes": np.stack([b0, b1, b2]), "labels": np.array([0, 0, 0]), "stem": "f0", "seq_id": "s0"}]
+
+    # Dense hits b0 & b1 (2 hits); Sparse hits b0 & b2 (ALSO 2 hits -> total recall tied, NOT same boxes!)
+    pr_dense = [{"boxes": np.stack([b0, b1]), "scores": np.array([0.9, 0.8]), "labels": np.array([0, 0])}]
+    pr_sparse = [{"boxes": np.stack([b0, b2]), "scores": np.array([0.9, 0.8]), "labels": np.array([0, 0])}]
+    ev_d = evaluate_detection_detailed(gt, pr_dense, num_classes=5)
+    ev_s = evaluate_detection_detailed(gt, pr_sparse, num_classes=5)
+
+    # Inline check mirroring export_and_bench_mnv3_trt.compute_box_parity (without requiring timm/onnx)
+    sm = ev_d["sm_flags"]
+    dh = ev_d["gt_hit_flags"][sm]
+    sh = ev_s["gt_hit_flags"][sm]
+    assert int(dh.sum()) == 2 and int(sh.sum()) == 2
+    assert int(np.sum(dh & sh)) == 1
+    assert int(np.sum(dh & (~sh))) == 1
+    assert int(np.sum((~dh) & sh)) == 1
+
+
 def test_full_v0base_detector_forward_if_transformers_installed():
     pytest.importorskip("transformers")
     model = V0BaseClosedLoopDetector(num_classes=5, pretrained=False, use_radar_gate=False).eval()
