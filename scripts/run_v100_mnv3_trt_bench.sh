@@ -44,14 +44,12 @@ fi
 source "${VENV_DIR}/bin/activate"
 
 python -c "import torch, timm, onnx, tensorrt, cv2, zstandard, scipy, yaml, pandas" 2>/dev/null || {
-  echo "[Env] Installing PyTorch (cu124) + TensorRT 10.x (Volta sm_70 FP16) via DIRECT China mirror (no proxy bottleneck, --no-cache-dir) ..."
+  echo "[Env] Installing V100-compatible PyTorch 2.6.0 (cu124, sm_70) + TensorRT 10.x via DIRECT China mirror (--no-cache-dir) ..."
   env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy \
-    pip install --no-cache-dir torch torchvision \
-      -i https://mirrors.aliyun.com/pytorch-wheels/cu124/ \
-      --extra-index-url https://mirrors.aliyun.com/pypi/simple/
-  env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy \
-    pip install --no-cache-dir "tensorrt>=10.0,<11.0" timm onnx onnxscript opencv-python-headless scipy pyyaml pandas zstandard transformers \
-      -i https://mirrors.aliyun.com/pypi/simple/
+    pip install --no-cache-dir --timeout 60 --retries 10 \
+      torch==2.6.0 torchvision==0.21.0 \
+      "tensorrt>=10.0,<11.0" timm onnx onnxscript opencv-python-headless scipy pyyaml pandas zstandard transformers \
+      -i https://pypi.tuna.tsinghua.edu.cn/simple
 }
 
 echo "[Env] Python: $(python --version) | GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader -i 0)"
