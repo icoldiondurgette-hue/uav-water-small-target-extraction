@@ -27,6 +27,7 @@
 │   ├── locked_prototype_v0base.yaml # 已定型原型参数唯一真值表（默认档 0.60+A 与可选防漏档）
 │   └── assets_sha256.json           # 云盘部署 ONNX 与权重 SHA256 校验清单（配合脚本核验）
 ├── docs/
+│   ├── PROJECT_REPORT.md            # 全阶段项目综合报告（汇总主对话与全部支线：专利/实验/资产/待办）
 │   ├── patent_framework.md          # 专利技术方案总骨架（v2.0 实验定型更新版）
 │   ├── EXPERIMENT_SUMMARY.md        # 5 轮递进实验全过程总结（目的/方法/结论）
 │   ├── WEIGHTS_AND_DATA_MANIFEST.md # Google Drive 权重、单文件 ONNX 与数据集精确路径清单
@@ -60,7 +61,7 @@
 
 > **轻量学生蒸馏最新突破（Exp2b · `MobileNetV3-Small`，模型权重已上传至本仓库 GitHub Release [`exp2b-mnv3-v1.0`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2b-mnv3-v1.0)）**：  
 > - **架构与体量**：ImageNet 预训练 `MobileNetV3-Small` + 教师初始化 P2 解耦头（总参 **`2.213M`**，S2 仅 **`1.103M`**，较 `v0_base` S2 压缩 **`3.44×`**），锁定 `act_thr = 0.85`；  
-> - **达标与独立 `eval` 确认**：8,930 张官方全量训练仅 **3 轮（`3,348` 步）** 提前达标（`calib` 复核 **`64.81% / 3.959 FP/帧 / 5.94 块`**）；独立 `eval`（412 帧 / 2,303 小目标）类无关小目标召回 **`73.69%`**（与自身 Dense 持平、稀疏 0 漏检）、类感知 **`72.86%`**、**`AP_small = 0.2485`**、**`AP50 = 0.5944`**（超教师）、**`4.816 FP/帧`**、平均激活 **`5.77 / 48`（`12.02%`）** 块（详见 [experiments/exp06_s2_distillation_mnv3/REPORT.md](experiments/exp06_s2_distillation_mnv3/REPORT.md)）；  
+> - **达标与独立 `eval` 确认**：8,930 张官方全量训练仅 **3 轮（`3,348` 步）** 提前达标（`calib` 复核 **`64.81% / 3.959 FP/帧 / 5.94 块`**）；独立 `eval`（412 帧 / 2,303 小目标）类无关小目标召回 **`73.69%`**（总命中数与自身 Dense 持平为 `1,697`，逐 GT 框一致性待同环境 TRT 脚本核对）、类感知 **`72.86%`**、**`AP_small = 0.2485`**、**`AP50 = 0.5944`**（超教师）、**`4.816 FP/帧`**、平均激活 **`5.77 / 48`（`12.02%`）** 块（详见 [experiments/exp06_s2_distillation_mnv3/REPORT.md](experiments/exp06_s2_distillation_mnv3/REPORT.md)）；  
 > - **核心权重直接下载**：[`stage2_full_target_met_ep03.pth`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2b-mnv3-v1.0)（`8.66 MiB`）与完整断点/对照权重清单见 [docs/WEIGHTS_AND_DATA_MANIFEST.md](docs/WEIGHTS_AND_DATA_MANIFEST.md)。  
 > - *说明*：目前该轻量学生仅记录了 A100 PyTorch FP16 延迟（`P95 = 18.98 ms`），待导出单文件动态 `K` ONNX 后在 L4 TensorRT 11.5 同配置实测对比；此前锁定的 `v0_base` 默认部署原型保持不变。
 
