@@ -60,5 +60,35 @@
     "size_mb": 3.04,
     "role": "exp2b_full8930_split_manifest",
     "github_release_tag": "exp2b-mnv3-v1.0"
+  },
+  "exp2c_best_fp_compliant.pth": {
+    "sha256": "5c1b9e77d78d7c98579d7dc39b7c0cd5f6c3824a1554981448713a0467712140",
+    "size_mb": 8.65,
+    "role": "exp2c_ep05_winning_student_checkpoint",
+    "github_release_tag": "exp2c-mnv3-ep05-v1.0"
+  },
+  "exp2c_best_strict_fp396.pth": {
+    "sha256": "2dbb42849aa468d4029286c1f8c1dabfb78374dc28dc059aec7bc9c950a2d69a",
+    "size_mb": 8.65,
+    "role": "exp2c_ep06_low_fp_backup_checkpoint",
+    "github_release_tag": "exp2c-mnv3-ep05-v1.0"
+  },
+  "mnv3_full_dense_1024x768.onnx": {
+    "sha256": "11d5b21b8955338a84de1c0a238a73965e1e01ddf553c258c4698890e2d824d0",
+    "size_mb": 8.47,
+    "role": "exp2c_ep05_deploy_onnx",
+    "github_release_tag": "exp2c-mnv3-ep05-v1.0"
+  },
+  "mnv3_s2_1024x768.onnx": {
+    "sha256": "10c55578a8a4cb0e4b9dec81dbff5f3408d8d5f7698e9fdac4f35fff9a611d88",
+    "size_mb": 4.23,
+    "role": "exp2c_ep05_deploy_onnx",
+    "github_release_tag": "exp2c-mnv3-ep05-v1.0"
+  },
+  "mnv3_p2_block_dynK_40x40.onnx": {
+    "sha256": "f60566e4049abc24429c2656cc8d56341e8a10fb8dc7a6bbbdfd35e0a27c675f",
+    "size_mb": 4.23,
+    "role": "exp2c_ep05_deploy_onnx",
+    "github_release_tag": "exp2c-mnv3-ep05-v1.0"
   }
 }

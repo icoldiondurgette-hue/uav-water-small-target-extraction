@@ -53,6 +53,18 @@
 | `stage1_ep02.pth` | `5.06 MiB` | `df5d1faf55391852f918b33fc73f585f6c9fabaf24c3b08d3ebd1e7ace1db78a` | Stage 1 原 `0.18M` DSConv 续训最优权重（Ep 02 `thr=0.40`：`calib 40.91% / 5.893 FP/f`） |
 | `split_manifest_full8930.json` | `3.04 MiB` | `976632ea00a87abc96979c83bc4fb4e81672b54b42aae6cff804d47540c0c443` | 全量 `8,930 train / 413 calib / 412 eval` 零重叠精确划分清单 |
 
+### Exp2c 轻量学生 Ep 05 续训胜出权重与单文件 ONNX（已同步托管至私有 GitHub Release `exp2c-mnv3-ep05-v1.0`）
+
+> 同时保存在 Google Drive `/content/drive/MyDrive/seg_benchmark/models/04_ours/exp2c_mnv3_full8930_cont/` 与私有 GitHub Release [`exp2c-mnv3-ep05-v1.0`](https://github.com/icoldiondurgette-hue/uav-water-small-target-extraction/releases/tag/exp2c-mnv3-ep05-v1.0)：
+
+| 资产名称 | 大小 | SHA256 校验值 | 角色与实测指标 |
+|:---|---:|:---|:---|
+| **`exp2c_best_fp_compliant.pth`** | `8.65 MiB` | `5c1b9e77d78d7c98579d7dc39b7c0cd5f6c3824a1554981448713a0467712140` | **【Exp2c 胜出权重 · Ep 05】** `MobileNetV3-Small`（`2.213M`），`act_thr=0.85`：`calib` `68.74% / 4.237 FP/f`；独立 `eval`（A100 TRT 11.5）**`77.38%`**（超教师 `+2.48 pp`）、`AP50=0.6178`、`4.954 FP/f`、`5.92 块`；逐框审计 `both=1782 / dense_only=1 / sparse_only=0` |
+| `exp2c_best_strict_fp396.pth` | `8.65 MiB` | `2dbb42849aa468d4029286c1f8c1dabfb78374dc28dc059aec7bc9c950a2d69a` | Ep 06 低误检备选权重（`calib` `63.33% / 3.724 FP/f`） |
+| `mnv3_full_dense_1024x768.onnx` | `8.47 MiB` | `11d5b21b8955338a84de1c0a238a73965e1e01ddf553c258c4698890e2d824d0` | Ep 05 学生全图稠密单文件 ONNX（A100 TRT 11.5 P95=`5.96 ms`, `1.56×` vs 教师稀疏） |
+| `mnv3_s2_1024x768.onnx` | `4.23 MiB` | `10c55578a8a4cb0e4b9dec81dbff5f3408d8d5f7698e9fdac4f35fff9a611d88` | Ep 05 学生稀疏管线 S2 单文件 ONNX（A100 TRT 均值 `1.58 ms`） |
+| `mnv3_p2_block_dynK_40x40.onnx` | `4.23 MiB` | `f60566e4049abc24429c2656cc8d56341e8a10fb8dc7a6bbbdfd35e0a27c675f` | Ep 05 学生动态批维 `K ∈ [1,48]` P2 按块检测头单文件 ONNX（A100 TRT 整帧 P95=`6.63 ms`, `1.40×`） |
+
 > 注：`/content/drive/MyDrive/seg_benchmark/models/04_ours/exp1_closedloop/weights/` 中早期实验 03 导出的 `exp1_*_8x40x40.onnx` 为静态 batch=8 且带 `.onnx.data` 外部权重，**已被 `deploy_onnx/` 下的单文件动态 `K` 版本取代，上机请一律使用 `deploy_onnx/`**。
 
 ---
