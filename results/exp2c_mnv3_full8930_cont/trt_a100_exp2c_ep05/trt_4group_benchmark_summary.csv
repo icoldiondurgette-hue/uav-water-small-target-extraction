@@ -1,0 +1,5 @@
+mode,e2e_mean_ms,e2e_p50_ms,e2e_p95_ms,e2e_p99_ms,k_mean,k_p95,k_max,active_tile_pct,small_recall,small_tp,small_total,small_recall_class_aware,AP_small,AP50,mAP50_95,fp_per_frame,small_first_det_delay_mean_frames
+Teacher Dense + S4,7.85,7.58,8.7,9.21,48.0,48,48,100.0,0.749,1725,2303,0.7469,0.252,0.5797,0.2568,4.913,0.669
+Teacher Sparse (0.60 + A),8.26,8.13,9.28,9.73,6.3,11,16,13.12,0.749,1725,2303,0.7469,0.252,0.5797,0.2569,4.942,0.669
+Student Dense + S4,5.0,4.95,5.96,6.22,48.0,48,48,100.0,0.7742,1783,2303,0.7707,0.2464,0.6181,0.2671,5.051,0.415
+Student Sparse (0.85 + A),5.55,5.44,6.63,6.85,5.92,11,15,12.34,0.7738,1782,2303,0.7703,0.2458,0.6178,0.267,4.954,0.415

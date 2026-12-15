@@ -1,0 +1,118 @@
+{
+  "small_class_agnostic": {
+    "total_gt": 2303,
+    "dense_hits": 1783,
+    "sparse_hits": 1782,
+    "both_hits": 1782,
+    "dense_only_hits": 1,
+    "sparse_only_hits": 0,
+    "neither_hits": 520,
+    "exact_same_gt_set": false,
+    "jaccard_of_hits": 0.999439,
+    "dense_only_examples": [
+      {
+        "frame_idx": 341,
+        "gt_idx": 4,
+        "stem": "4018",
+        "seq_id": "val_inferred_0185",
+        "label": 4,
+        "area": 17.7,
+        "is_small": true,
+        "box": [
+          776.5,
+          397.9,
+          779.5,
+          403.9
+        ]
+      }
+    ],
+    "sparse_only_examples": []
+  },
+  "small_class_aware": {
+    "total_gt": 2303,
+    "dense_hits": 1775,
+    "sparse_hits": 1774,
+    "both_hits": 1774,
+    "dense_only_hits": 1,
+    "sparse_only_hits": 0,
+    "neither_hits": 528,
+    "exact_same_gt_set": false,
+    "jaccard_of_hits": 0.999437,
+    "dense_only_examples": [
+      {
+        "frame_idx": 341,
+        "gt_idx": 4,
+        "stem": "4018",
+        "seq_id": "val_inferred_0185",
+        "label": 4,
+        "area": 17.7,
+        "is_small": true,
+        "box": [
+          776.5,
+          397.9,
+          779.5,
+          403.9
+        ]
+      }
+    ],
+    "sparse_only_examples": []
+  },
+  "all_class_agnostic": {
+    "total_gt": 2712,
+    "dense_hits": 2158,
+    "sparse_hits": 2157,
+    "both_hits": 2157,
+    "dense_only_hits": 1,
+    "sparse_only_hits": 0,
+    "neither_hits": 554,
+    "exact_same_gt_set": false,
+    "jaccard_of_hits": 0.999537,
+    "dense_only_examples": [
+      {
+        "frame_idx": 341,
+        "gt_idx": 4,
+        "stem": "4018",
+        "seq_id": "val_inferred_0185",
+        "label": 4,
+        "area": 17.7,
+        "is_small": true,
+        "box": [
+          776.5,
+          397.9,
+          779.5,
+          403.9
+        ]
+      }
+    ],
+    "sparse_only_examples": []
+  },
+  "all_class_aware": {
+    "total_gt": 2712,
+    "dense_hits": 2149,
+    "sparse_hits": 2148,
+    "both_hits": 2148,
+    "dense_only_hits": 1,
+    "sparse_only_hits": 0,
+    "neither_hits": 563,
+    "exact_same_gt_set": false,
+    "jaccard_of_hits": 0.999535,
+    "dense_only_examples": [
+      {
+        "frame_idx": 341,
+        "gt_idx": 4,
+        "stem": "4018",
+        "seq_id": "val_inferred_0185",
+        "label": 4,
+        "area": 17.7,
+        "is_small": true,
+        "box": [
+          776.5,
+          397.9,
+          779.5,
+          403.9
+        ]
+      }
+    ],
+    "sparse_only_examples": []
+  }
+}
